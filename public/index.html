@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel de finanças</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0e0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="marca">
+      <div class="palavra-marca">finanças<span class="marca-ponto">.</span></div>
+      <div class="assinatura">painel pessoal</div>
+    </div>
+    <nav aria-label="Telas">
+      <div class="secao">Telas</div>
+      <a href="#/geral" data-tela="geral"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Visão geral</a>
+      <a href="#/categorias" data-tela="categorias"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg>Categorias</a>
+      <a href="#/proximos" data-tela="proximos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Próximos</a>
+      <a href="#/terceiros" data-tela="terceiros"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg>Terceiros</a>
+      <a href="#/lancamentos" data-tela="lancamentos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/></svg>Lançamentos</a>
+    </nav>
+    <div class="acoes-rail">
+      <button class="botao-rail" id="instalar" hidden>Instalar app</button>
+      <button class="botao-rail" id="sair" hidden>Sair</button>
+    </div>
+    <div class="rodape" id="rodape"></div>
+  </aside>
+  <main>
+    <div class="cabecalho">
+      <div>
+        <span class="sobretitulo" id="sobretitulo"></span>
+        <h1 id="titulo"></h1>
+        <p id="subtitulo"></p>
+      </div>
+      <span class="aviso-dados" id="aviso-dados"></span>
+    </div>
+    <div class="filtros" id="filtros" role="toolbar" aria-label="Filtros"></div>
+    <div class="ativos" id="ativos"></div>
+    <div class="tela" id="tela"><div class="cartao"><div class="vazio">Carregando…</div></div></div>
+  </main>
+</div>
+<div class="dica" id="dica" role="tooltip"></div>
+
+<dialog id="dialogo-editar" class="dialogo" aria-labelledby="ed-titulo">
+  <form id="form-editar" method="dialog">
+    <h2 id="ed-titulo" tabindex="-1">Editar lançamento</h2>
+    <p class="fraco pequeno" id="ed-onde"></p>
+    <label for="ed-cat">Categoria</label>
+    <select id="ed-cat"></select>
+    <label for="ed-pessoa">De quem é</label>
+    <select id="ed-pessoa"></select>
+    <input id="ed-pessoa-nova" placeholder="Nome da pessoa" maxlength="40" hidden>
+    <label for="ed-desc">Descrição</label>
+    <input id="ed-desc" maxlength="200" required>
+    <div class="lado-a-lado">
+      <div><label for="ed-valor">Valor (R$)</label><input id="ed-valor" type="number" inputmode="decimal" step="0.01" min="0.01" required></div>
+      <div><label for="ed-data">Data</label><input id="ed-data" type="date" required></div>
+    </div>
+    <label for="ed-tipo" class="so-leitor">Entrada ou saída</label>
+    <select id="ed-tipo"><option value="-1">Saída (gasto)</option><option value="1">Entrada</option></select>
+    <p class="erro" id="ed-erro" role="alert"></p>
+    <div class="botoes-dialogo">
+      <button type="button" class="botao perigo" id="ed-apagar">Apagar</button>
+      <span class="espaco"></span>
+      <button type="button" class="botao" id="ed-cancelar">Cancelar</button>
+      <button type="submit" class="botao primario" id="ed-salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialogo-ios" class="dialogo" aria-labelledby="ios-titulo">
+  <form method="dialog">
+    <h2 id="ios-titulo">Instalar no iPhone</h2>
+    <p>No Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". O app abre em tela cheia, como os outros.</p>
+    <div class="botoes-dialogo"><span class="espaco"></span><button class="botao primario">Entendi</button></div>
+  </form>
+</dialog>
+<div class="aviso-flutuante" id="toast" role="status" aria-live="polite"></div>
+<script src="/inicio.js"></script>
+</body>
+</html>
